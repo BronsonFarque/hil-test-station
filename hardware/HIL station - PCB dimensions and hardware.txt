@@ -1,0 +1,26 @@
+HIL station: PCB and enclosure notes
+Snapshot of the provisional FreeCAD design. Units: mm. Reference: HIL station - provisional enclosure.FCStd in this folder. The PCB itself and its electrical layout are not yet designed. Verify dimensions against the actual parts and a test print before committing a board or hardware order.
+
+CARRIER PCB: OUTLINE AND HOLES
+- Intended as a common carrier for the Pico, STM and sensor circuitry; four small screw terminals are planned. Exact board, sensor and terminal models and their positions are not yet specified.
+- Suggested starting outline: 102 x 69, centered on the supports. This is a proposal, not a modeled or fit-checked PCB outline.
+- Four mounting centers form a 96 x 63 rectangle. With the proposed 102 x 69 outline and X/Y increasing from one corner, centers are (3, 3), (99, 3), (3, 66), (99, 66). Each is 3 from its two nearest board edges.
+- In the FreeCAD global coordinates, centers are X = -76 and 20, Y = -23 and 40 (all four combinations). The proposed matching outline would span X = -79 to 23 and Y = -26 to 43. Check orientation and placement in the CAD file before laying out the board.
+- Four supports are diameter 6 and rise 4 above the floor. Their tops are at Z = 9.5. Each has a diameter 2.1 blind pilot, 5 deep. The support pattern is provisional and is not linked to the shell edges.
+- For M2.5 PCB screws, a 2.8 diameter board clearance hole is a starting suggestion, not a modeled PCB hole or a verified fit. Confirm the screw and fab tolerances.
+
+PCB FIT AND CONNECTOR PLACEHOLDERS
+- Shell outside: 120 x 90 x 40. Walls and floor: 5.5. Nominal internal plan area: 109 x 79. The proposed board is roughly 3.5 from each X wall and 5 from each Y wall, but is close to the display bosses; verify the outline, mounting and connector clearance.
+- The support tops are 30.5 below the seated lid underside, before subtracting PCB thickness and component height. The 3 mm-deep alignment lip reduces local edge clearance. Check all tall parts, wiring and the lip.
+- Rear wall: two provisional 12 x 7 rectangular USB-type openings, centered approximately at X = -60.39 and -30.46, Z = 16.51. A provisional diameter 10 power opening is centered at X = 0, Z = 16.5. These are placeholders, not fitted USB or barrel connectors.
+- Right short wall: provisional 40 x 10 ESP wire slot, Y = -11.45 to 28.55, Z = 13 to 23. Wire count, cable routing and strain relief are not final.
+- Port height, board thickness, actual connector housings and PCB placement must be coordinated; the openings do not establish a final connector or electrical design.
+
+SCREWS AND OTHER ENCLOSURE FEATURES
+- PCB: 4 provisional M2.5 mounting screws for the four pilots. Lid: 4 provisional M2.5 screws; lid holes diameter 2.8 and shell wall pilots diameter 2.1, 8 deep. Displays: 2 modules with 4 mounting points each, provisionally 8 M2.5 screws; display pilots diameter 2.1, 4 deep.
+- Total planning count: 16 screws if all mounting points are used. Lengths, heads, washers, thread type and retention method are not selected and may differ by use. Choose with the actual PCB/module thickness and print material; do not bottom screws in blind holes. Test pilot fit before buying final hardware.
+- Two long-side display windows: 22.3 x 11.5 each. Reference module: 0.96-inch 128 x 64 OLED, PCB 24.7 x 27.0 x 1.2, active area 21.7 x 10.9, four diameter 2.8 holes on 20.5 x 23.0 centers. Actual module screen offset, mount and fit need measurement.
+- Lid: 120 x 90 x 2, with nine provisional slots about 30 x 3 at 5 pitch over 40. Underside alignment lip: 108.4 x 78.2 outer frame, 1.5 thick, 3 deep. Fit and print tolerances remain unverified.
+
+OPEN ITEMS
+- Measure the actual Pico, STM, displays, terminals, sensors and connectors. Finalize the board outline, hole clearance, component placement, port alignment, electrical connections and screw selection. The shell position retains 2 degrees of freedom; verify alignment and clearances in the model and a print before manufacture.
