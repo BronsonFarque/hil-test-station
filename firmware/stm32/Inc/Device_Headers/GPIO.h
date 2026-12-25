@@ -68,22 +68,65 @@ typedef struct {
 #define GPIO_HIGH            1U
 
 
-#define AF0            		 0U
-#define AF1            		 1U
-#define AF2            		 2U
-#define AF3            		 3U
-#define AF4            		 4U
-#define AF5            		 5U
-#define AF6            		 6U
-#define AF7            		 7U
-#define AF8            		 8U
-#define AF9           		 9U
-#define AF10                 10U
-#define AF11            	 11U
-#define AF12           		 12U
-#define AF13           		 13U
-#define AF14           		 14U
-#define AF15           		 15U
+// System
+#define AF_SYSTEM       0U
+
+// Timers
+#define AF_TIM1         1U
+#define AF_TIM2         1U
+#define AF_TIM3         2U
+#define AF_TIM4         2U
+#define AF_TIM5         2U
+#define AF_TIM8         3U
+#define AF_TIM15        14U
+#define AF_TIM16        14U
+#define AF_TIM17        14U
+
+// Low-power timers
+#define AF_LPTIM1       1U
+#define AF_LPTIM2       14U
+
+// I2C
+#define AF_I2C1         4U
+#define AF_I2C2         4U
+#define AF_I2C3         4U
+
+// SPI
+#define AF_SPI1         5U
+#define AF_SPI2         5U
+#define AF_SPI3         6U
+
+// UART / USART
+#define AF_USART1       7U
+#define AF_USART2       7U
+#define AF_USART3       7U
+#define AF_UART4        8U
+#define AF_UART5        8U
+#define AF_LPUART1      8U
+
+// CAN
+#define AF_CAN1         9U
+
+// USB
+#define AF_USB_OTG_FS   10U
+
+// External memory
+#define AF_QUADSPI      10U
+#define AF_FMC          12U
+#define AF_SDMMC1       12U
+
+// Audio
+#define AF_DFSDM1       6U
+#define AF_SAI1         13U
+#define AF_SAI2         13U
+
+// Other peripherals
+#define AF_TSC          9U
+#define AF_LCD          11U
+#define AF_COMP1        12U
+#define AF_COMP2        12U
+#define AF_SWPMI1       12U
+#define AF_EVENTOUT     15U
 
 // Configure the operating mode of a GPIO pin
 void GPIO_Init(GPIO_TypeDef *port, uint8_t pin, uint8_t mode);
