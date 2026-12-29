@@ -1,4 +1,4 @@
-#include "Device_Headers/EXTI.h"
+#include "../Inc/EXTI.h"
 
 // Initialization and configuration
 

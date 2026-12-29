@@ -1,5 +1,5 @@
 
-#include "Device_Headers/TIM.h"
+#include "../Inc/TIM.h"
 
 void TIM_Init(TIM_TypeDef *tim)
 {

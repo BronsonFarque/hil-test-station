@@ -1,5 +1,6 @@
+#include "../Inc/UART.h"
+
 #include <stdint.h>
-#include "Device_Headers/UART.h"
 
 void UART_Init(UART_TypeDef *uart)
 {

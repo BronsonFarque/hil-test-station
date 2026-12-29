@@ -1,4 +1,4 @@
-#include "Device_Headers/NVIC.h"
+#include "../Inc/NVIC.h"
 
 
 void NVIC_EnableIRQ(uint32_t irq)

@@ -1,5 +1,7 @@
-#include "Device_Headers/SPI.h"
-#include "Device_Headers/GPIO.h"
+#include "../Inc/GPIO.h"
+#include "../Inc/SPI.h"
+
+#include "../Inc/GPIO.h"
 
 // Initialization and configuration
 

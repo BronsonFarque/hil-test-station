@@ -1,4 +1,4 @@
-#include "Device_Headers/GPIO.h"
+#include "../Inc/GPIO.h"
 
 // Configure the operating mode of a pin
 void GPIO_Init(GPIO_TypeDef *port, uint8_t pin, uint8_t mode)

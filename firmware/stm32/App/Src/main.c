@@ -1,14 +1,15 @@
-#include "Device_Headers/RCC.h"
-#include "Device_Headers/GPIO.h"
-#include "Device_Headers/TIM.h"
-#include "Device_Headers/EXTI.h"
-#include "Device_Headers/NVIC.h"
+#include "../Inc/PinMap.h"
+#include "../Drivers/Inc/EXTI.h"
+#include "../Drivers/Inc/GPIO.h"
+#include "../Drivers/Inc/NVIC.h"
+#include "../Drivers/Inc/RCC.h"
+#include "../Drivers/Inc/TIM.h"
 
 int main(void)
 {
-    RCC_AHB2_Enable(RCC_GPIOAEN);
+    RCC_AHB2_Enable(BOARD_LED_CLOCK);
 
-    GPIO_Init(GPIOA, 5, GPIO_MODE_OUTPUT);
+    GPIO_Init(BOARD_LED_PORT, BOARD_LED_PIN, GPIO_MODE_OUTPUT);
 
     SysTick_Init();
 
@@ -30,7 +31,7 @@ void EXTI1_IRQHandler(void)
     if (EXTI_IsPending(1))
     {
         EXTI_ClearPending(1);
-        GPIO_Toggle(GPIOA, 5);
+        GPIO_Toggle(BOARD_LED_PORT, BOARD_LED_PIN);
     }
 }
 
