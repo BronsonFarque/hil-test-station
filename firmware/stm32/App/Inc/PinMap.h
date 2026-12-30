@@ -1,5 +1,5 @@
-#ifndef APP_INC_PINMAP_H_
-#define APP_INC_PINMAP_H_
+#ifndef PINMAP_H
+#define PINMAP_H
 
 #include "GPIO.h"
 #include "RCC.h"

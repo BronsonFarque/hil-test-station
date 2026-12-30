@@ -4,35 +4,41 @@
 #include "../Drivers/Inc/NVIC.h"
 #include "../Drivers/Inc/RCC.h"
 #include "../Drivers/Inc/TIM.h"
+#include "../Drivers/Inc/Captures.h"
+#include "../Tests/Inc/InterruptLatency.h"
+
+#include <stdio.h>
+#include <inttypes.h>
 
 int main(void)
 {
     RCC_AHB2_Enable(BOARD_LED_CLOCK);
 
-    GPIO_Init(BOARD_LED_PORT, BOARD_LED_PIN, GPIO_MODE_OUTPUT);
+    GPIO_Init(HIL_RESPONSE_PORT, HIL_IRQ1_PIN, GPIO_MODE_OUTPUT);
+    GPIO_Init(HIL_RESPONSE_PORT, HIL_RESPONSE_PIN, GPIO_MODE_INPUT);
+    TIM_Init(TIM2);
+    UART_Init(USART2);
 
-    SysTick_Init();
+    LatencyResult result = InterruptLatency(TIM2, 1, 2, 1000);
+    char buffer[256];
 
-    EXTI_ClearPending(1);
-    EXTI_Enable(1);
+    snprintf(buffer, sizeof(buffer),
+             "Interrupt Latency Test\r\n"
+             "Minimum: %" PRIu32 "\r\n"
+             "Maximum: %" PRIu32 "\r\n"
+             "Average: %" PRIu32 "\r\n"
+             "Samples: %" PRIu32 "\r\n"
+             "Error: %u\r\n",
+             result.minimum,
+             result.maximum,
+             result.average,
+             result.samples,
+             (unsigned int)result.error);
 
-    NVIC_SetPriority(EXTI1_IRQ, 2);
-    NVIC_EnableIRQ(EXTI1_IRQ);
+    UART_WriteString(USART2, buffer);
 
-    while (1)
-    {
-        EXTI_SoftwareTrigger(1);
-        delay_ms(1000);
-    }
+
 }
 
-void EXTI1_IRQHandler(void)
-{
-    if (EXTI_IsPending(1))
-    {
-        EXTI_ClearPending(1);
-        GPIO_Toggle(BOARD_LED_PORT, BOARD_LED_PIN);
-    }
-}
 
 
