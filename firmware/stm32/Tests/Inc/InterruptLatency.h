@@ -27,7 +27,7 @@ typedef struct
 
 } LatencyResult;
 
-uint32_t InterruptLatency(TIM_TypeDef *tim,
+LatencyResult InterruptLatency(TIM_TypeDef *tim,
                           uint8_t in_channel,
                           uint8_t out_channel,
                           uint32_t trigger_ticks);

@@ -6,6 +6,7 @@
  */
 
 #include "InterruptLatency.h"
+#include <stddef.h>
 
 #define SAMPLE_COUNT 10U
 #define TIMEOUT_TICKS 10000U
