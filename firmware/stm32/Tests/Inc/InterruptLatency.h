@@ -22,8 +22,16 @@ typedef struct
     uint32_t minimum;
     uint32_t maximum;
     uint32_t average;
-    uint32_t error;
+    uint32_t jitter;
+
+    float standard_deviation;
+
+    uint32_t p50;
+    uint32_t p95;
+    uint32_t p99;
+
     uint32_t samples;
+    uint32_t error;
 
 } LatencyResult;
 
@@ -43,5 +51,9 @@ void InitCapture(TIM_TypeDef *tim,
 		const uint8_t in_channel,
 		const uint8_t out_channel,
 		const uint32_t trigger_ticks);
+
+float GetStandardDeviation(const uint32_t captures[], uint32_t length);
+static int CompareUint32(const void *a, const void *b);
+uint32_t GetPercentile(const uint32_t captures[], uint32_t length, uint8_t percentile);
 
 #endif /* TESTS_INC_INTERRUPTLATENCY_H_ */

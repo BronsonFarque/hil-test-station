@@ -1,0 +1,6 @@
+{
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
+    "idf.monitorPort": "/dev/cu.usbmodem5D281340241",
+    "idf.port": "/dev/cu.usbmodem5D281340241",
+    "idf.flashType": "UART"
+}

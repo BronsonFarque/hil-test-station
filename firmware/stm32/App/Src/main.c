@@ -11,6 +11,16 @@
 #include <stdio.h>
 #include <inttypes.h>
 
+void SystemInit(void)
+{
+    volatile uint32_t *CPACR = (volatile uint32_t *)0xE000ED88UL;
+
+    *CPACR |= (0xFU << 20);
+
+    __asm volatile ("dsb" ::: "memory");
+    __asm volatile ("isb" ::: "memory");
+}
+
 int main(void)
 {
     RCC_AHB2_Enable(RCC_GPIOAEN);
@@ -28,7 +38,7 @@ int main(void)
     GPIO_SetAlternate(GPIOA, 2U, AF_USART2);
 
     TIM_Init(TIM2);
-    TIM_SetPrescaler(TIM2, 3U);
+    TIM_SetPrescaler(TIM2, 0U);
     TIM_SetAutoReload(TIM2, UINT32_MAX);
     TIM_GenerateUpdate(TIM2);
 
@@ -36,23 +46,36 @@ int main(void)
     UART_SetBaudRate(USART2, 4000000U, 9600U);
     UART_Enable(USART2);
 
-    LatencyResult result = InterruptLatency(TIM2, 1, 2, 1000);
-    char buffer[256];
+    LatencyResult result = InterruptLatency(TIM2, 1, 2, 4000);
+
+    char buffer[512];
 
     snprintf(buffer, sizeof(buffer),
-             "Interrupt Latency Test\r\n"
-             "Minimum: %" PRIu32 "\r\n"
-             "Maximum: %" PRIu32 "\r\n"
-             "Average: %" PRIu32 "\r\n"
-             "Samples: %" PRIu32 "\r\n"
-             "Error: %u\r\n",
+             "\r\nInterrupt Latency Test\r\n"
+             "------------------------\r\n"
+             "Minimum:     %" PRIu32 " ticks\r\n"
+             "Maximum:     %" PRIu32 " ticks\r\n"
+             "Average:     %" PRIu32 " ticks\r\n"
+             "Jitter:      %" PRIu32 " ticks\r\n"
+             "Std Dev:     %.3f ticks\r\n"
+             "P50:         %" PRIu32 " ticks\r\n"
+             "P95:         %" PRIu32 " ticks\r\n"
+             "P99:         %" PRIu32 " ticks\r\n"
+             "Samples:     %" PRIu32 "\r\n"
+             "Error:       %" PRIu32 "\r\n",
              result.minimum,
              result.maximum,
              result.average,
+             result.jitter,
+             result.standard_deviation,
+             result.p50,
+             result.p95,
+             result.p99,
              result.samples,
-             (unsigned int)result.error);
+             result.error);
 
     UART_WriteString(USART2, buffer);
+
 
     while (1) {}
 
