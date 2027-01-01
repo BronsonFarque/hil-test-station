@@ -27,6 +27,9 @@ typedef struct
 #define TIM2_BASE 0x40000000UL
 #define TIM2 ((TIM_TypeDef *)TIM2_BASE)
 
+#define TIM5_BASE 0x40000C00UL
+#define TIM5 ((TIM_TypeDef *)TIM5_BASE)
+
 typedef struct
 {
 	volatile uint32_t CTRL;

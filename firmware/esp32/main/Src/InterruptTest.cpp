@@ -1,10 +1,13 @@
 #include "InterruptTest.h"
 #include "PinMap.h"
+
 #include "driver/gpio.h"
 #include "esp_rom_sys.h"
-#include <stdio.h>
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "driver/ledc.h"
+
+#include <stdio.h>
 
 
 static volatile uint32_t interrupt_count = 0;
